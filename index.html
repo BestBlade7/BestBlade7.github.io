@@ -14,7 +14,7 @@ body {
 }
 a { color: inherit; }
 :focus-visible { outline: 4px solid #0068d6; outline-offset: 3px; }
-header, main { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+header, main, footer { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
 header { padding-top: 20px; }
 main { padding-top: var(--gap); padding-bottom: 80px; }
 
@@ -58,8 +58,17 @@ article > * { max-width: 660px; margin-left: auto; margin-right: auto; }
 article h1 { font-size: clamp(27px, 4.5vw, 40px); font-weight: 900; line-height: 1.3; letter-spacing: -.03em; margin-top: 12px; margin-bottom: 4px; text-wrap: balance; }
 .meta { font-size: 15px; color: var(--soft); margin-top: 0; margin-bottom: 0; }
 .text { margin-top: 30px; }
-.text p { margin: 0 0 1.3em; }
+.text p { margin: 0 0 1.3em; white-space: pre-line; }
+.text .source { margin-bottom: 6px; }
+.text h2 { font-size: 22px; font-weight: 900; line-height: 1.4; margin: 36px 0 12px; padding-bottom: 6px; border-bottom: var(--line) solid var(--ink); }
 .text img { max-width: 100%; height: auto; display: block; margin: 0 0 28px; border: var(--line) solid var(--ink); }
+
+footer { padding-bottom: 48px; font-size: 14px; color: var(--soft); }
+footer p { margin: 0; }
+
+/* 글 드래그와 사진 끌기 막기 */
+main { -webkit-user-select: none; user-select: none; }
+img { -webkit-user-drag: none; -webkit-touch-callout: none; }
 
 .text figure { margin: 0 0 28px; }
 .text figure img { margin: 0; width: 100%; }
@@ -107,6 +116,10 @@ article h1 { font-size: clamp(27px, 4.5vw, 40px); font-weight: 900; line-height:
   </div>
 </header>
 <main id="main"></main>
+<footer>
+  <p>ⓒ 2026 BestBlade7. 글과 그림을 허락 없이 복제하거나 수정하는 것을 금지합니다.</p>
+  <p>게임 화면의 저작권은 해당 게임사에 있습니다.</p>
+</footer>
 
 <script>
 // 블로그 설정과 글 목록입니다. 글을 쓸 때는 이 부분만 고치면 됩니다.
@@ -125,12 +138,81 @@ const BLOG = {
 
 const POSTS = [
   {
+    id: "lineagem-2020-01",
+    title: "리니지M 2020년 1월, 영웅 변신 둘에 영웅 인형까지",
+    date: "2020-01",
+    category: "게임",
+    photo: "",
+    body: `## 쓴 돈
+
+100만 원 (약 36,400다이아)
+1다이아 27.5원으로 계산했습니다.
+
+## 획득한 것
+
+영웅 변신: 암흑기사단 릴리, 발키리 에이르
+영웅 인형: 리치
+장비: +5 회복의 인장
+
+사진: lineagem-2020-01-1.jpg | 1월 20일, 영웅 인형 리치 카드
+
+사진: lineagem-2020-01-2.jpg | 마법인형 목록에 들어온 리치
+
+사진: lineagem-2020-01-4.jpg | 1월 28일, 거대 해골 저격병과 싸우는 중
+
+## 중요 업데이트
+
+1월 29일, 대규모 업데이트 '하이엘프: 요정의 역습' 사전예약이 시작됐습니다. 요정 클래스를 크게 상향하는 내용이고, 실제 적용은 2월 12일이었습니다.
+
+1월 22일, 새 아이템 컬렉션이 추가되고 설날을 맞아 기란 마을의 모습이 바뀌었습니다.
+
+## 이벤트
+
+차원의 틈 (1월 8일~22일)
+13시와 21시에 월드 보스를 잡으면 나타나는 포탈로 이벤트 지역에 들어갈 수 있었습니다.
+
+설날맞이 던전에 내리는 축복 시즌3 (1월 15일~29일)
+특수 던전 3종에서 사냥하면 일정 확률로 복주머니가 나왔습니다.
+
+격돌의 탑 (1월 22일~2월 5일)
+68레벨부터 입장할 수 있었고, 층마다 숨겨진 보스가 나올 수 있었습니다.
+
+사진: lineagem-2020-01-3.jpg | 1월 22일, 격돌의 탑 경유지
+
+진짜를 찾아라 (1월 29일~2월 12일)
+가짜 몬스터 사이에서 진짜를 차례대로 찾아 잡는 일일 퀘스트였습니다.
+
+## 참고한 글
+
+링크: 1월 8일 패치 노트 | https://lineagem.plaync.com/board/update/view?articleId=5e149e75d54e640001d81cb9
+
+링크: 1월 15일 패치 노트 | https://lineagem.plaync.com/board/update/view?articleId=5e1dbe9ad7a85c0001a669e6
+
+링크: 1월 22일 패치 노트 | https://lineagem.plaync.com/board/update/view?articleId=5e272ca8d54e640001dbd8ec
+
+링크: 1월 29일 패치 노트 | https://lineagem.plaync.com/board/update/view?articleId=5e30630fd389e90001e0bccc
+
+링크: 하이엘프 사전예약 기사 (톱데일리) | https://www.topdaily.kr/articles/29878`,
+  },
+  {
     id: "lineagem-2019-12",
     title: "리니지M 2019년 12월, 영웅 인형에 쓴 44만 원",
     date: "2019-12",
     category: "게임",
     photo: "",
-    body: `2019년 12월에 있었던 일입니다. 2026년 2월 네이버 블로그에 썼던 글을 옮겨왔습니다.
+    body: `2019년 12월에 있었던 일입니다. 2026년 2월 네이버 블로그에 썼던 글을 옮기고, 그달의 기록을 더했습니다.
+
+## 쓴 돈
+
+110만 원 (약 40,000다이아)
+1다이아 27.5원으로 계산했습니다.
+
+## 획득한 것
+
+영웅 인형: 부아크
+장비: +6 방반, +5 검귀
+
+## 영웅 인형에 도전한 날
 
 10월에 첫 영웅 변신, 11월에 두 번째 영웅 변신을 획득해서 매우 즐겁게 게임을 하고 있을 때입니다 ㅎㅎ
 
@@ -162,7 +244,41 @@ const POSTS = [
 
 신규 희귀 변신을 얻고 컬렉션도 올라갔지만... 3개월 연속 영웅 변신 획득은 실패!
 
-하지만 이제 저는 영웅 변신, 영웅 인형 오우너가 되었습니다 ㅎㅎ`,
+하지만 이제 저는 영웅 변신, 영웅 인형 오우너가 되었습니다 ㅎㅎ
+
+## 중요 업데이트
+
+12월 4일과 11일, 클래스 케어 4차와 5차로 클래스별 스킬이 바뀌었습니다.
+
+12월 11일, 새로운 던전 '화염 던전'이 열렸습니다. 23시에는 화염의 데스나이트가 나타났습니다.
+
+12월 26일, 라스타바드와 잊혀진 섬의 보스 등장 시간과 밸런스가 조정됐습니다.
+
+## 이벤트
+
+기운이 가득한 반지 (12월 4일~18일)
+일일 퀘스트로 받은 이벤트 반지를 최대 +8까지 강화할 수 있었습니다.
+
+기묘한 꽃밭 (12월 11일~26일)
+매일 13시와 21시에 열리는 이벤트 던전이었습니다.
+
+크리스마스 이벤트 (12월 18일~31일)
+22시에 설벽에서 산타와 루돌프를 잡고, 이벤트 던전 '파타라시 마을'에서 사냥할 수 있었습니다.
+
+하얀 쥐 호위 (12월 31일~1월 15일)
+경자년을 맞아 몬스터에게서 하얀 쥐를 지키는 이벤트였습니다.
+
+## 참고한 글
+
+링크: 12월 4일 패치 노트 | https://lineagem.plaync.com/board/update/view?articleId=5de693eed389e90001d0e765
+
+링크: 12월 11일 패치 노트 | https://lineagem.plaync.com/board/update/view?articleId=5defcaecd389e90001d2c52b
+
+링크: 12월 18일 패치 노트 | https://lineagem.plaync.com/board/update/view?articleId=5df8f3e1d389e90001d4a0d6
+
+링크: 12월 26일 패치 노트 | https://lineagem.plaync.com/board/update/view?articleId=5e03413091196a00012185d5
+
+링크: 12월 31일 패치 노트 | https://lineagem.plaync.com/board/update/view?articleId=5e0a47a3402b6200011f4018`,
   },
   {
     id: "hello",
@@ -251,7 +367,8 @@ function showPost(p) {
   if (p.photo) text.append(el("img", { src: p.photo, alt: p.title }));
   for (const part of p.body.trim().split(/\n\s*\n/)) {
     const photo = part.trim().match(/^사진:\s*(.+?)(?:\s*\|\s*(.+))?$/);
-    text.append(photo ? el("figure", {}, el("img", { src: photo[1], alt: photo[2] || "" }), ...(photo[2] ? [el("figcaption", { textContent: photo[2] })] : [])) : el("p", { textContent: part.trim() }));
+    const link = part.trim().match(/^링크:\s*(.+?)\s*\|\s*(https:\/\/\S+)$/);
+    text.append(link ? el("p", { className: "source" }, el("a", { href: link[2], target: "_blank", rel: "noopener", textContent: link[1] })) : photo ? el("figure", {}, el("img", { src: photo[1], alt: photo[2] || "" }), ...(photo[2] ? [el("figcaption", { textContent: photo[2] })] : [])) : part.trim().startsWith("## ") ? el("h2", { textContent: part.trim().slice(3) }) : el("p", { textContent: part.trim() }));
   }
   main.replaceChildren(el("article", {},
     el("div", {}, el("a", { href: "#", textContent: "글 목록으로" })),
@@ -268,6 +385,8 @@ function route() {
 document.getElementById("name").textContent = BLOG.title;
 document.getElementById("intro").textContent = BLOG.intro;
 drawLines();
+for (const type of ["copy", "cut", "dragstart", "contextmenu"])
+  document.addEventListener(type, e => { if (!e.target.closest?.("a")) e.preventDefault(); });
 addEventListener("hashchange", route);
 route();
 </script>
