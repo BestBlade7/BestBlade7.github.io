@@ -61,6 +61,10 @@ article h1 { font-size: clamp(27px, 4.5vw, 40px); font-weight: 900; line-height:
 .text p { margin: 0 0 1.3em; }
 .text img { max-width: 100%; height: auto; display: block; margin: 0 0 28px; border: var(--line) solid var(--ink); }
 
+.text figure { margin: 0 0 28px; }
+.text figure img { margin: 0; width: 100%; }
+.text figcaption { font-size: 15px; color: var(--soft); margin-top: 8px; }
+
 @media (max-width: 620px) {
   :root { --gap: 8px; --line: 3px; }
   header, main { padding-left: 14px; padding-right: 14px; }
@@ -121,6 +125,46 @@ const BLOG = {
 
 const POSTS = [
   {
+    id: "lineagem-2019-12",
+    title: "리니지M 2019년 12월, 영웅 인형에 쓴 44만 원",
+    date: "2019-12",
+    category: "게임",
+    photo: "",
+    body: `2019년 12월에 있었던 일입니다. 2026년 2월 네이버 블로그에 썼던 글을 옮겨왔습니다.
+
+10월에 첫 영웅 변신, 11월에 두 번째 영웅 변신을 획득해서 매우 즐겁게 게임을 하고 있을 때입니다 ㅎㅎ
+
+하지만 사람의 욕심은 끝이 없고... 영웅 변신은 있지만 영웅 인형은 없어서, 영웅 인형을 얻고 싶은 욕구가 있을 때였습니다.
+
+결국 야간 퇴근 후 변신, 인형 패키지를 풀 매수했습니다 ㅋㅋ 변신은 굳이 살 필요가 없었지만... 정말 욕심은 끝이 없습니다.
+
+16,000다이아, 현금 44만 원입니다..... (상점 기준 1다이아 27.5원)
+
+사진: lineagem-2019-12-1.jpg
+
+결과는?
+
+사진: lineagem-2019-12-2.jpg | 1티어는 아니지만 영웅 인형 획득!
+
+획득하였습니다!! 비록 제가 원하던 뱀파이어나 나이트 발드는 아니었지만 기분은 매우 좋았습니다. 사실 에틴(레드)이 뽑기 전용이라 확정할까 고민도 했는데, 근거리 클래스가 쓰기엔 맞지 않다고 판단해서 2~3회 정도 더 뽑고 부아크로 확정했네요.
+
+사진: lineagem-2019-12-3.jpg
+
+사진: lineagem-2019-12-4.jpg | 영웅 인형 부아크 확정 후 스킬 각성까지 완료
+
+자, 그럼 변신 팩 결과는?...
+
+사진: lineagem-2019-12-5.jpg
+
+사진: lineagem-2019-12-6.jpg
+
+사진: lineagem-2019-12-7.jpg | 빨간 맛 못 봐서 아쉽... 사실 이게 정상이긴 합니다.
+
+신규 희귀 변신을 얻고 컬렉션도 올라갔지만... 3개월 연속 영웅 변신 획득은 실패!
+
+하지만 이제 저는 영웅 변신, 영웅 인형 오우너가 되었습니다 ㅎㅎ`,
+  },
+  {
     id: "hello",
     title: "진열장을 열며",
     date: "2026-12-29",
@@ -157,7 +201,7 @@ function el(tag, props = {}, ...children) {
 }
 function dateText(d) {
   const [y, m, day] = d.split("-").map(Number);
-  return `${y}년 ${m}월 ${day}일`;
+  return `${y}년 ${m}월${day ? ` ${day}일` : ""}`;
 }
 
 function drawLines() {
@@ -206,8 +250,8 @@ function showPost(p) {
   const text = el("div", { className: "text" });
   if (p.photo) text.append(el("img", { src: p.photo, alt: p.title }));
   for (const part of p.body.trim().split(/\n\s*\n/)) {
-    const photo = part.trim().match(/^사진:\s*(\S.*)$/);
-    text.append(photo ? el("img", { src: photo[1], alt: "" }) : el("p", { textContent: part.trim() }));
+    const photo = part.trim().match(/^사진:\s*(.+?)(?:\s*\|\s*(.+))?$/);
+    text.append(photo ? el("figure", {}, el("img", { src: photo[1], alt: photo[2] || "" }), ...(photo[2] ? [el("figcaption", { textContent: photo[2] })] : [])) : el("p", { textContent: part.trim() }));
   }
   main.replaceChildren(el("article", {},
     el("div", {}, el("a", { href: "#", textContent: "글 목록으로" })),
