@@ -53,6 +53,20 @@ nav button:hover svg { scale: 1.08; }
 .list span { font-size: 15px; }
 .empty { padding: 24px 10px; }
 
+/* 카테고리 안의 작은 분류와 연도 묶음 */
+.subs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.subs[hidden] { display: none; }
+.subs button { font: inherit; font-weight: 700; color: var(--ink); background: var(--paper); border: 3px solid var(--ink); min-height: 44px; padding: 2px 18px; cursor: pointer; }
+.subs button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.subs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.subs:not([hidden]) + .bar { margin-top: 24px; }
+.year summary { display: flex; align-items: baseline; gap: 12px; padding: 14px 10px; cursor: pointer; font-size: 20px; font-weight: 900; border-bottom: 3px solid var(--ink); list-style: none; }
+.year summary::-webkit-details-marker { display: none; }
+.year summary::after { content: "펼치기"; margin-left: auto; font-size: 15px; font-weight: 400; text-decoration: underline; text-underline-offset: 4px; }
+.year[open] summary::after { content: "접기"; }
+.year summary span { font-size: 15px; font-weight: 400; }
+.year .list a { grid-template-columns: 1fr auto; }
+
 article { border: var(--line) solid var(--ink); padding: clamp(20px, 5vw, 52px); }
 article > * { max-width: 660px; margin-left: auto; margin-right: auto; }
 article h1 { font-size: clamp(27px, 4.5vw, 40px); font-weight: 900; line-height: 1.3; letter-spacing: -.03em; margin-top: 12px; margin-bottom: 4px; text-wrap: balance; }
@@ -86,6 +100,7 @@ img { -webkit-user-drag: none; -webkit-touch-callout: none; }
   .panel svg { height: 82px; top: 8px; }
   .list a { grid-template-columns: 1fr auto; padding: 14px 4px; }
   .list h3 { grid-column: 1 / -1; grid-row: 1; font-size: 18px; }
+  .year summary { padding-left: 4px; padding-right: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .panel svg { transition: none; } }
 </style>
@@ -127,6 +142,7 @@ img { -webkit-user-drag: none; -webkit-touch-callout: none; }
 // 새 글 쓰는 법: 아래 { ... } 묶음 하나를 복사해서 붙여 넣고 내용을 바꾸세요.
 //   id       : 글 주소에 쓰이는 이름 (영어/숫자, 글마다 다르게)
 //   category : "게임", "만화", "피규어", "일상" 중 하나
+//   sub      : 카테고리 안의 작은 분류 (예: "리니지M"). 새 이름을 적으면 메뉴가 저절로 생깁니다. 없으면 빼도 됩니다.
 //   photo    : 대표 사진 (예: "photos/desk.jpg"). 없으면 "" 로 두면 됩니다.
 //   body     : 본문. 빈 줄을 넣으면 문단이 나뉩니다.
 //              사진을 넣으려면 한 문단에 "사진: photos/파일이름.jpg" 라고만 쓰세요.
@@ -138,10 +154,70 @@ const BLOG = {
 
 const POSTS = [
   {
+    id: "lineagem-2020-05",
+    title: "리니지M 2020년 5월, 다시 만난 아이비와 나이트발드 인형",
+    date: "2020-05",
+    category: "게임",
+    sub: "리니지M",
+    photo: "",
+    body: `## 쓴 돈
+
+90만 원 (약 32,700다이아)
+1다이아 27.5원으로 계산했습니다.
+
+## 획득한 것
+
+영웅 변신: 가시공주 아이비
+영웅 인형: 나이트발드
+희귀 변신: 사냥꾼 리델, 소녀 케레니스
+장비: +4 축복받은 수호의 인장, +6 빛나는 완력의 티셔츠
+그 외: 엘릭서 2개
+
+사진: lineagem-2020-05-1.jpg | 5월 1일, 최상급 변신 카드 뽑기팩에서 나온 희귀 변신 사냥꾼 리델
+
+사진: lineagem-2020-05-2.jpg | 같은 날, 변신 합성으로 나온 영웅 변신 블루디카
+
+사진: lineagem-2020-05-3.jpg | 블루디카를 다시 뽑아서 나온 가시공주 아이비
+
+사진: lineagem-2020-05-4.jpg | 5월 13일, 스페셜 변신 카드 뽑기에서 나온 희귀 변신 소녀 케레니스
+
+사진: lineagem-2020-05-5.jpg | 같은 날, 다시 뽑기로 나온 영웅 인형 나이트발드
+
+## 중요 업데이트
+
+5월 13일, 버림받은 자들의 땅에 새로운 몬스터가 나타났습니다. 보스를 한 번이라도 때리면 '죽음의 상자'를 받을 수 있었습니다.
+
+5월 20일, 새로운 혈맹 레이드 '파푸리온의 분신'이 추가됐습니다.
+
+5월 27일, 오만의 탑 정상에 금요일 밤 12시마다 나타나는 보스 '사신의 분신'이 추가됐습니다.
+
+## 이벤트
+
+월드 보스 기본 보상 2배 (5월 6일~13일)
+월드 보스에 참여하면 기본 보상을 2배로 받을 수 있었습니다.
+
+꽃다발 강화 (5월 13일~27일)
+일일 퀘스트로 받거나 상인에게 산 이벤트 장비를 강화하는 이벤트였습니다.
+
+퓨어 동굴 시즌2 (5월 27일~6월 10일)
+퀘스트를 통해 퓨어 동굴에 들어가 몬스터를 잡고 보상을 받는 이벤트였습니다.
+
+## 참고한 글
+
+링크: 5월 6일 패치 노트 | https://lineagem.plaync.com/board/update/view?articleId=5eb1692cd54e640001f8b436
+
+링크: 5월 13일 패치 노트 | https://lineagem.plaync.com/board/update/view?articleId=5ebab1b1d7a85c0001c70410
+
+링크: 5월 20일 패치 노트 | https://lineagem.plaync.com/board/update/view?articleId=5ec405a5402b6200014573ec
+
+링크: 5월 27일 패치 노트 | https://lineagem.plaync.com/board/update/view?articleId=5ecd42aed54e640001fd5d23`,
+  },
+  {
     id: "lineagem-2020-04",
     title: "리니지M 2020년 4월, 돈 안 쓰고 보낸 한 달",
     date: "2020-04",
     category: "게임",
+    sub: "리니지M",
     photo: "",
     body: `## 쓴 돈
 
@@ -201,6 +277,7 @@ const POSTS = [
     title: "리니지M 2020년 3월, 조우와 오웬 그리고 커츠 인형",
     date: "2020-03",
     category: "게임",
+    sub: "리니지M",
     photo: "",
     body: `## 쓴 돈
 
@@ -264,6 +341,7 @@ const POSTS = [
     title: "리니지M 2020년 2월, 나이트 워치와 푸른빛 귀걸이",
     date: "2020-02",
     category: "게임",
+    sub: "리니지M",
     photo: "",
     body: `## 쓴 돈
 
@@ -324,6 +402,7 @@ const POSTS = [
     title: "리니지M 2020년 1월, 영웅 변신 둘에 영웅 인형까지",
     date: "2020-01",
     category: "게임",
+    sub: "리니지M",
     photo: "",
     body: `## 쓴 돈
 
@@ -381,6 +460,7 @@ const POSTS = [
     title: "리니지M 2019년 12월, 영웅 인형에 쓴 44만 원",
     date: "2019-12",
     category: "게임",
+    sub: "리니지M",
     photo: "",
     body: `2019년 12월에 있었던 일입니다. 2026년 2월 네이버 블로그에 썼던 글을 옮기고, 그달의 기록을 더했습니다.
 
@@ -490,7 +570,8 @@ const KINDS = {
 };
 const main = document.getElementById("main");
 const posts = [...POSTS].sort((a, b) => b.date.localeCompare(a.date));
-let current = "";
+let current = "", currentSub = "";
+const openYears = {}; // 작은 분류마다 펼쳐 둔 연도
 
 function el(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
@@ -520,18 +601,42 @@ function showList() {
   nav.setAttribute("aria-label", "글 종류");
   const heading = el("h2");
   const all = el("button", { type: "button", textContent: "전체 보기", onclick: () => pick("") });
-  const list = el("ul", { className: "list" });
+  const subs = el("div", { className: "subs" });
+  subs.setAttribute("role", "group");
+  const list = el("div");
+  const row = (p, tag) => el("li", {}, el("a", { href: `#${p.id}` },
+    ...(tag ? [el("span", { textContent: p.sub || p.category })] : []),
+    el("h3", { textContent: p.title }),
+    el("span", { textContent: dateText(p.date) })));
   const pick = name => {
     current = name;
     for (const b of nav.children) b.setAttribute("aria-pressed", b.dataset.kind === current);
-    const shown = posts.filter(p => !current || p.category === current);
-    heading.textContent = `${current || "전체"} 글 ${shown.length}개`;
+    const names = current ? [...new Set(posts.filter(p => p.category === current && p.sub).map(p => p.sub))] : [];
+    subs.hidden = !names.length;
+    subs.setAttribute("aria-label", `${current} 안의 분류`);
+    subs.replaceChildren(...(names.length ? ["", ...names] : []).map(s => {
+      const b = el("button", { type: "button", textContent: s || `${current} 전체`, onclick: () => pickSub(s) });
+      b.dataset.sub = s;
+      return b;
+    }));
+    pickSub(names.includes(currentSub) ? currentSub : "");
+  };
+  const pickSub = sub => {
+    currentSub = sub;
+    for (const b of subs.children) b.setAttribute("aria-pressed", b.dataset.sub === sub);
+    const shown = posts.filter(p => (!current || p.category === current) && (!sub || p.sub === sub));
+    heading.textContent = `${sub || current || "전체"} 글 ${shown.length}개`;
     all.hidden = !current;
-    list.replaceChildren(...shown.map(p => el("li", {}, el("a", { href: `#${p.id}` },
-      el("span", { textContent: p.category }),
-      el("h3", { textContent: p.title }),
-      el("span", { textContent: dateText(p.date) })))));
-    if (!shown.length) list.append(el("li", { className: "empty", textContent: "아직 올린 글이 없어요." }));
+    if (!shown.length) return list.replaceChildren(el("p", { className: "empty", textContent: "아직 올린 글이 없어요." }));
+    if (!sub) return list.replaceChildren(el("ul", { className: "list" }, ...shown.map(p => row(p, true))));
+    const years = [...new Set(shown.map(p => p.date.slice(0, 4)))];
+    const open = openYears[sub] ||= new Set([years[0]]);
+    list.replaceChildren(...years.map(y => {
+      const mine = shown.filter(p => p.date.startsWith(y));
+      return el("details", { className: "year", open: open.has(y), ontoggle: e => open[e.target.open ? "add" : "delete"](y) },
+        el("summary", {}, `${y}년`, el("span", { textContent: `${mine.length}개` })),
+        el("ul", { className: "list" }, ...mine.map(p => row(p))));
+    }));
   };
   for (const [name, picture] of Object.entries(KINDS)) {
     const b = el("button", { type: "button", onclick: () => pick(current === name ? "" : name) });
@@ -540,7 +645,7 @@ function showList() {
     nav.append(b);
   }
   pick(current);
-  main.replaceChildren(nav, el("div", { className: "bar" }, heading, all), list);
+  main.replaceChildren(nav, subs, el("div", { className: "bar" }, heading, all), list);
 }
 
 function showPost(p) {
@@ -555,7 +660,7 @@ function showPost(p) {
   main.replaceChildren(el("article", {},
     el("div", {}, el("a", { href: "#", textContent: "글 목록으로" })),
     el("h1", { textContent: p.title }),
-    el("p", { className: "meta", textContent: `${p.category}, ${dateText(p.date)}` }), text));
+    el("p", { className: "meta", textContent: [p.category, p.sub, dateText(p.date)].filter(Boolean).join(", ") }), text));
 }
 
 function route() {
