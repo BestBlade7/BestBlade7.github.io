@@ -19,9 +19,11 @@ header { padding-top: 20px; }
 main { padding-top: var(--gap); padding-bottom: 80px; }
 
 /* 제목 칸: 집중선 */
-.cover { position: relative; height: 300px; border: var(--line) solid var(--ink); overflow: hidden; display: grid; place-items: center; text-align: center; }
-.cover svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.words { position: relative; padding: 0 16px; max-width: 560px; }
+.cover { position: relative; height: 300px; border: var(--line) solid var(--ink); overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+#lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.me { position: relative; flex: none; align-self: flex-end; height: 262px; width: auto; display: block; }
+.reading .me { display: none; }
+.words { position: relative; padding: 0 16px; max-width: 420px; }
 .name { font-size: clamp(42px, 9vw, 84px); font-weight: 900; line-height: 1.15; letter-spacing: -.04em; text-decoration: none; }
 .intro { margin: 6px 0 0; }
 .reading .cover { height: 120px; }
@@ -62,7 +64,9 @@ article h1 { font-size: clamp(27px, 4.5vw, 40px); font-weight: 900; line-height:
 @media (max-width: 620px) {
   :root { --gap: 8px; --line: 3px; }
   header, main { padding-left: 14px; padding-right: 14px; }
-  .cover { height: 230px; }
+  .cover { height: 350px; flex-direction: column-reverse; justify-content: flex-start; gap: 6px; }
+  .me { height: 188px; align-self: center; }
+  .reading .cover { flex-direction: row; justify-content: center; }
   .words { max-width: 270px; }
   nav { grid-template-columns: 1fr 1fr; padding: 0 9px; }
   nav button { height: 138px; }
@@ -77,6 +81,21 @@ article h1 { font-size: clamp(27px, 4.5vw, 40px); font-weight: 900; line-height:
 <header>
   <div class="cover">
     <svg id="lines" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <svg class="me" viewBox="160 100 690 900" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<defs><pattern id="t" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="13" cy="13" r="7" fill="#0b0b0b"/></pattern></defs>
+<g stroke="#0b0b0b" stroke-width="22" fill="#fff">
+<path d="M190 1040c0-190 110-270 310-270s310 80 310 270z"/>
+<path d="M190 1040c0-190 110-270 310-270s310 80 310 270z" fill="url(#t)"/>
+<path d="M425 700v90c30 50 120 50 150 0v-90z"/>
+<circle cx="270" cy="545" r="44"/><circle cx="730" cy="545" r="44"/>
+<path d="M280 470c0-150 90-220 220-220s220 70 220 220v70c0 130-100 220-220 220S280 670 280 540z"/>
+<path d="M268 520L196 400l92 14-46-154 112 62 22-150 96 88 74-128 48 136 118-66-12 134 122-24-66 104 50 104-62-14-26-86-62 44-40-70-76 74-66-70-66 78-44-58-54 62z" fill="#0b0b0b"/>
+</g>
+<g fill="#0b0b0b"><ellipse cx="408" cy="565" rx="27" ry="40"/><ellipse cx="592" cy="565" rx="27" ry="40"/></g>
+<g fill="#fff"><circle cx="418" cy="549" r="11"/><circle cx="602" cy="549" r="11"/></g>
+<path d="M428 648q72 26 144 0q-10 70-72 70t-72-70z" fill="#0b0b0b" stroke="#0b0b0b" stroke-width="14"/>
+<path d="M446 659q54 14 108 0l-5 16q-49 10-98 0z" fill="#fff"/>
+    </svg>
     <div class="words">
       <a class="name" id="name" href="#"></a>
       <p class="intro" id="intro"></p>
