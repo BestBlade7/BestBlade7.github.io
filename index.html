@@ -2618,11 +2618,11 @@ function route() {
 }
 document.getElementById("name").textContent = BLOG.title;
 document.getElementById("intro").textContent = BLOG.intro;
-// 블로그 이름을 누르면 보고 있던 화면을 그대로 새로 불러옵니다.
+// 블로그 이름을 누르면 전체 글이 보이는 첫 화면으로 갑니다.
 document.getElementById("name").addEventListener("click", e => {
   if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-  e.preventDefault();
-  location.reload();
+  current = currentSub = "";
+  if (location.hash.length < 2) { e.preventDefault(); route(); }
 });
 drawLines();
 for (const type of ["copy", "cut", "dragstart", "contextmenu"])
