@@ -88,6 +88,11 @@ img { -webkit-user-drag: none; -webkit-touch-callout: none; }
 .text figure img { margin: 0; width: 100%; }
 .text figcaption { font-size: 15px; color: var(--soft); margin-top: 8px; }
 
+/* 가려 둔 금액: 누르면 보입니다 */
+.money { font: inherit; font-size: .9em; font-weight: 700; color: var(--paper); background: var(--ink); border: 2px solid var(--ink); padding: 0 10px; cursor: pointer; line-height: 1.5; letter-spacing: 0; vertical-align: baseline; }
+.money:hover { text-decoration: underline; text-underline-offset: 4px; }
+.money.shown { font-size: 1em; font-weight: inherit; color: inherit; background: none; border: 0; border-bottom: 2px dotted var(--ink); padding: 0; text-align: inherit; letter-spacing: inherit; line-height: inherit; }
+
 @media (max-width: 620px) {
   :root { --gap: 8px; --line: 3px; }
   header, main { padding-left: 14px; padding-right: 14px; }
@@ -153,6 +158,114 @@ const BLOG = {
 };
 
 const POSTS = [
+  {
+    id: "lineagem-2024-02",
+    title: "리니지M 2024년 2월, 스무 번 실패하고 받은 바포메트",
+    date: "2024-02",
+    category: "게임",
+    sub: "리니지M",
+    photo: "",
+    body: `## 쓴 돈
+
+2월에는 쓰지 않았습니다.
+
+## 획득한 것
+
+영웅 변신: 바포메트, 어쌔신 마스터(레드)
+도전: 전설 변신 1번
+
+2월 4일에는 신비한 변신 뽑기팩을 열어 희귀 변신 두 장이 나왔습니다.
+
+사진: lineagem-2024-02-1.jpg | 2월 4일, 신비한 변신 뽑기팩
+
+2월 7일에는 상급 변신 뽑기에서 희귀 변신이 한 장 나왔습니다. 이어서 미스터리 카드로 영웅 변신에 도전했지만, 희귀 변신 체인소드 마스터가 나왔습니다.
+
+사진: lineagem-2024-02-2.jpg | 2월 7일, 상급 변신 뽑기 11회
+
+사진: lineagem-2024-02-3.jpg | 2월 7일, 체인소드 마스터
+
+신비한 뽑기팩에서는 희귀 인형 그렘린과 희귀 변신 데몬이 나왔습니다.
+
+사진: lineagem-2024-02-4.jpg | 2월 7일, 신비한 마법인형 뽑기팩
+
+사진: lineagem-2024-02-5.jpg | 2월 7일, 신비한 변신 뽑기팩
+
+성물 카드도 모아서 '늘어나는 지팡이 가능?' 컬렉션을 완성했습니다. 옵션은 마법 명중 +1입니다.
+
+사진: lineagem-2024-02-6.jpg | 2월 7일, 성물 컬렉션 완성
+
+그다음에는 모아 둔 희귀 변신으로 영웅 변신에 도전했습니다. 이번에도 희귀 변신만 나왔지만, 영웅 변신 합성 실패 횟수가 20번을 채웠습니다. 그 보상으로 받은 영웅 변신이 바포메트입니다. 기분은 덤덤했습니다.
+
+사진: lineagem-2024-02-7.jpg | 2월 7일, 희귀 변신만 나온 합성 결과
+
+사진: lineagem-2024-02-8.jpg | 2월 7일, 20번을 채운 영웅 변신 합성 실패 횟수
+
+사진: lineagem-2024-02-9.jpg | 2월 7일, 실패 보상으로 받은 바포메트
+
+바포메트까지 영웅 변신 네 장이 모여서 바로 전설 변신에 도전했습니다. 살짝 기대했는데 결과는 영웅 변신 어쌔신 마스터(레드)였습니다. 아쉬웠습니다.
+
+사진: lineagem-2024-02-10.jpg | 2월 7일, 전설 대신 나온 어쌔신 마스터(레드)
+
+그날 밤에는 희귀 변신 아크 나이트 카드를 두 장 만들었습니다. 자정이 지나서 한 영웅 성물 도전에서는 희귀 성물 경비병의 활이 나왔습니다.
+
+사진: lineagem-2024-02-11.jpg | 2월 7일, 아크 나이트 카드 제작
+
+사진: lineagem-2024-02-12.jpg | 2월 8일, 경비병의 활
+
+2월 10일에는 푸른 드레이크와 변종 유니 드래곤을 사냥했습니다. 설 이벤트 던전인 푸른 용들의 땅이었던 것 같습니다.
+
+사진: lineagem-2024-02-13.jpg | 2월 10일, 드래곤에 둘러싸인 초번
+
+사진: lineagem-2024-02-14.jpg | 2월 10일, 푸른 드레이크 사냥
+
+2월 19일에는 +2 성장의 룬을 만들었습니다.
+
+사진: lineagem-2024-02-15.jpg | 2월 19일, +2 성장의 룬 제작
+
+## 중요 업데이트
+
+각성 성물 컬렉션 (2월 14일)
+각성한 성물을 모으는 컬렉션 11종이 추가됐습니다.
+
+창고 보관 변경 (2월 14일, 2월 21일)
+드래곤의 다이아몬드, 루비, 사파이어와 드래곤의 진주를 창고에 보관할 수 있게 됐습니다.
+
+일괄 재시작 (2월 21일)
+마법인형 탐험과 성령 수집을 한 번에 다시 시작할 수 있게 됐습니다.
+
+신녀의 축복 (2월 21일)
+경험치를 복구할 때 HP와 MP를 모두 회복할 수 있는 기능이 생겼습니다.
+
+## 이벤트
+
+푸른 용들의 땅 (2월 7일 ~ 2월 21일)
+청룡의 해를 맞아 열린 특수 던전입니다.
+
+설맞이 놀이 (2월 7일 ~ 2월 21일)
+일일 퀘스트를 하고 설맞이 상자를 받는 이벤트였습니다.
+
+토끼소녀의 보물 상자 (2월 14일 ~ 2월 21일)
+밸런타인데이를 기념해 열린 시련 던전입니다.
+
+혈맹 소나무 막대 (2월 21일 ~ 2월 28일)
+혈맹원들과 함께 몬스터를 소환해서 처치하는 이벤트였습니다.
+
+아덴 용사의 보급 상자 (2월 28일 ~ 3월 6일)
+일일 퀘스트를 하고 보급 상자를 받는 이벤트였습니다.
+
+월드 던전 총력전 (2월 28일 ~ 3월 6일)
+오만과 신념의 탑, 잊혀진 섬에서 열렸습니다. 오만과 신념의 탑에서는 보스의 일부 아이템이 100% 나왔습니다.
+
+## 참고한 글
+
+링크: 2월 7일 패치 노트 | https://lineagem.plaync.com/board/update/view?articleId=65c288b899ffa12d379cc9e7
+
+링크: 2월 14일 패치 노트 | https://lineagem.plaync.com/board/update/view?articleId=65cbc33854551c0beb83a22d
+
+링크: 2월 21일 패치 노트 | https://lineagem.plaync.com/board/update/view?articleId=65d4fdb811e68e047eb30d07
+
+링크: 2월 28일 패치 노트 | https://lineagem.plaync.com/board/update/view?articleId=65d43937e2e3d0230f9feed0`
+  },
   {
     id: "lineagem-2024-01",
     title: "리니지M 2024년 1월, 돈을 쓰지 않고 시작한 새해",
@@ -6268,6 +6381,26 @@ function dateText(d) {
   return `${y}년 ${m}월${day ? ` ${day}일` : ""}`;
 }
 
+// 글에 적은 금액은 가려 두고, 하나를 누르면 그 글의 금액이 모두 보입니다. 다시 누르면 가려집니다.
+const MONEY = /((?:[\d,]+다이아, 현금 )?(?:약 )?(?<![\d.,])[\d,]+만?(?: [\d,]+천)? ?원(?: \((?:약 )?[\d,]+다이아\))?)/;
+const hideMoney = s => s.split(MONEY).map((t, i) => i % 2 ? "○○○원" : t).join("");
+function withMoney(node, s) {
+  node.append(...s.split(MONEY).map((t, i) => {
+    if (i % 2 === 0) return t;
+    const b = el("button", { type: "button", className: "money", textContent: "금액 보기", onclick: () => {
+      const show = !b.classList.contains("shown");
+      for (const m of main.querySelectorAll(".money")) {
+        m.classList.toggle("shown", show);
+        m.textContent = show ? m.amount : "금액 보기";
+        m.title = show ? "누르면 다시 가려요" : "";
+      }
+    } });
+    b.amount = t;
+    return b;
+  }));
+  return node;
+}
+
 function drawLines() {
   let d = "";
   for (let i = 0; i < 130; i++) {
@@ -6291,7 +6424,7 @@ function showList() {
   const list = el("div");
   const row = (p, tag) => el("li", {}, el("a", { href: `#${p.id}` },
     ...(tag ? [el("span", { textContent: p.sub || p.category })] : []),
-    el("h3", { textContent: p.title }),
+    el("h3", { textContent: hideMoney(p.title) }),
     el("span", { textContent: dateText(p.date) })));
   const pick = name => {
     current = name;
@@ -6334,17 +6467,17 @@ function showList() {
 }
 
 function showPost(p) {
-  document.title = `${p.title} - ${BLOG.title}`;
+  document.title = `${hideMoney(p.title)} - ${BLOG.title}`;
   const text = el("div", { className: "text" });
-  if (p.photo) text.append(el("img", { src: p.photo, alt: p.title }));
+  if (p.photo) text.append(el("img", { src: p.photo, alt: hideMoney(p.title) }));
   for (const part of p.body.trim().split(/\n\s*\n/)) {
     const photo = part.trim().match(/^사진:\s*(.+?)(?:\s*\|\s*(.+))?$/);
     const link = part.trim().match(/^링크:\s*(.+?)\s*\|\s*(https:\/\/\S+)$/);
-    text.append(link ? el("p", { className: "source" }, el("a", { href: link[2], target: "_blank", rel: "noopener", textContent: link[1] })) : photo ? el("figure", {}, el("img", { src: photo[1], alt: photo[2] || "" }), ...(photo[2] ? [el("figcaption", { textContent: photo[2] })] : [])) : part.trim().startsWith("## ") ? el("h2", { textContent: part.trim().slice(3) }) : el("p", { textContent: part.trim() }));
+    text.append(link ? el("p", { className: "source" }, el("a", { href: link[2], target: "_blank", rel: "noopener", textContent: link[1] })) : photo ? el("figure", {}, el("img", { src: photo[1], alt: hideMoney(photo[2] || "") }), ...(photo[2] ? [withMoney(el("figcaption"), photo[2])] : [])) : part.trim().startsWith("## ") ? withMoney(el("h2"), part.trim().slice(3)) : withMoney(el("p"), part.trim()));
   }
   main.replaceChildren(el("article", {},
     el("div", {}, el("a", { href: "#", textContent: "글 목록으로" })),
-    el("h1", { textContent: p.title }),
+    withMoney(el("h1"), p.title),
     el("p", { className: "meta", textContent: [p.category, p.sub, dateText(p.date)].filter(Boolean).join(", ") }), text));
 }
 
