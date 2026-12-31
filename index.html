@@ -93,6 +93,15 @@ img { -webkit-user-drag: none; -webkit-touch-callout: none; }
 .money:hover { text-decoration: underline; text-underline-offset: 4px; }
 .money.shown { font-size: 1em; font-weight: inherit; color: inherit; background: none; border: 0; border-bottom: 2px dotted var(--ink); padding: 0; text-align: inherit; letter-spacing: inherit; line-height: inherit; }
 
+/* 맨 위, 맨 아래로 가는 버튼 */
+.jump { position: fixed; right: max(16px, calc(50vw - 556px)); bottom: 20px; z-index: 5; display: grid; gap: 8px; }
+.jump[hidden] { display: none; }
+.jump button { width: 48px; height: 48px; padding: 0; display: grid; place-items: center; color: var(--ink); background: var(--paper); border: 3px solid var(--ink); cursor: pointer; }
+@media (hover: hover) { .jump button:hover { color: var(--paper); background: var(--ink); } }
+.jump svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 1130px) { footer { padding-right: 80px; } }
+@media print { .jump { display: none; } }
+
 @media (max-width: 620px) {
   :root { --gap: 8px; --line: 3px; }
   header, main { padding-left: 14px; padding-right: 14px; }
@@ -106,6 +115,8 @@ img { -webkit-user-drag: none; -webkit-touch-callout: none; }
   .list a { grid-template-columns: 1fr auto; padding: 14px 4px; }
   .list h3 { grid-column: 1 / -1; grid-row: 1; font-size: 18px; }
   .year summary { padding-left: 4px; padding-right: 4px; }
+  .jump { right: 2px; }
+  .jump button { width: 44px; height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { .panel svg { transition: none; } }
 </style>
@@ -140,6 +151,10 @@ img { -webkit-user-drag: none; -webkit-touch-callout: none; }
   <p>ⓒ 2026 BestBlade7. 글과 그림을 허락 없이 복제하거나 수정하는 것을 금지합니다.</p>
   <p>게임 화면의 저작권은 해당 게임사에 있습니다.</p>
 </footer>
+<div class="jump" id="jump" role="group" aria-label="화면 이동" hidden>
+  <button type="button" id="toTop" aria-label="맨 위로" title="맨 위로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14M12 21V9M6 14l6-6 6 6"/></svg></button>
+  <button type="button" id="toEnd" aria-label="맨 아래로" title="맨 아래로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14M12 3v12M6 10l6 6 6-6"/></svg></button>
+</div>
 
 <script>
 // 블로그 설정과 글 목록입니다. 글을 쓸 때는 이 부분만 고치면 됩니다.
@@ -8526,6 +8541,17 @@ document.getElementById("name").addEventListener("click", e => {
 drawLines();
 for (const type of ["copy", "cut", "dragstart", "contextmenu"])
   document.addEventListener(type, e => { if (!e.target.closest?.("a")) e.preventDefault(); });
+// 맨 위, 맨 아래로 가는 버튼. 아래로 간 뒤 사진이 늦게 떠서 글이 길어지면 끝까지 따라갑니다.
+let stayAtEnd = false;
+const goEnd = () => scrollTo(0, document.documentElement.scrollHeight);
+document.getElementById("toTop").onclick = () => scrollTo(0, 0);
+document.getElementById("toEnd").onclick = () => { stayAtEnd = true; goEnd(); };
+for (const type of ["wheel", "touchstart", "pointerdown", "keydown", "hashchange"])
+  addEventListener(type, () => { stayAtEnd = false; }, { capture: true, passive: true });
+new ResizeObserver(() => {
+  document.getElementById("jump").hidden = document.documentElement.scrollHeight < innerHeight * 1.5;
+  if (stayAtEnd) goEnd();
+}).observe(document.body);
 addEventListener("hashchange", route);
 route();
 </script>
