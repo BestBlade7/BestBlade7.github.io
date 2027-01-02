@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>민혁 진열장</title>
+<meta name="description" content="게임하고, 만화 읽고, 피규어 모으는 일상을 올려두는 곳.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="민혁 진열장">
+<meta property="og:description" content="노란 번개가 치는 순간, 밖으로 뛰쳐나갔습니다 ㅋㅋㅋ">
+<meta property="og:url" content="https://bestblade7.github.io/">
+<meta property="og:image" content="https://bestblade7.github.io/lineagem-2025-07-29.jpg">
 <style>
 :root { --paper: #fff; --ink: #0b0b0b; --soft: #555; --tone: #c4c4c4; --line: 4px; --gap: 12px; color-scheme: light; }
 * { box-sizing: border-box; }
@@ -31,15 +37,15 @@ main { padding-top: var(--gap); padding-bottom: 80px; }
 .reading .intro { display: none; }
 
 /* 분류 칸: 비스듬한 만화 칸 네 개 */
-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); padding: 0 12px; }
-nav button {
+.kinds { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); padding: 0 12px; }
+.kinds button {
   font: inherit; color: var(--ink); height: 180px; padding: 0; cursor: pointer; overflow: hidden;
   background: var(--paper); border: var(--line) solid var(--ink); transform: skewX(-7deg);
 }
 .panel { display: block; position: relative; height: 100%; background: var(--paper) radial-gradient(var(--tone) 28%, transparent 31%) 0 0 / 9px 9px; }
-nav button[aria-pressed="true"] .panel { filter: invert(1); }
+.kinds button[aria-pressed="true"] .panel { filter: invert(1); }
 .panel svg { position: absolute; left: 50%; top: 12px; height: 112px; width: 90%; transform: translateX(-50%) skewX(7deg); transition: scale .15s; }
-nav button:hover svg { scale: 1.08; }
+.kinds button:hover svg { scale: 1.08; }
 .caption { position: absolute; left: 0; bottom: 0; background: var(--paper); border: solid var(--ink); border-width: var(--line) var(--line) 0 0; padding: 0 16px; font-weight: 800; }
 .caption span { display: block; transform: skewX(7deg); }
 
@@ -47,10 +53,11 @@ nav button:hover svg { scale: 1.08; }
 .bar h2 { font-size: 22px; font-weight: 900; margin: 0; }
 .bar button { font: inherit; color: inherit; background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
 .list { list-style: none; margin: 0; padding: 0; }
-.list a { display: grid; grid-template-columns: 76px 1fr auto; gap: 4px 16px; align-items: baseline; padding: 16px 10px; text-decoration: none; border-bottom: 1px solid var(--ink); }
+.list a { display: grid; grid-template-columns: 176px 1fr; gap: 4px 20px; align-items: center; padding: 14px 10px; text-decoration: none; border-bottom: 1px solid var(--ink); }
 .list a:hover { background: var(--ink); color: var(--paper); }
 .list h3 { font-size: 20px; line-height: 1.45; font-weight: 700; margin: 0; }
-.list span { font-size: 15px; }
+.list p { margin: 4px 0 0; font-size: 15px; line-height: 1.5; }
+.list a > div:only-child { grid-column: 1 / -1; }
 .empty { padding: 24px 10px; }
 
 /* 카테고리 안의 작은 분류와 연도 묶음 */
@@ -65,7 +72,6 @@ nav button:hover svg { scale: 1.08; }
 .year summary::after { content: "펼치기"; margin-left: auto; font-size: 15px; font-weight: 400; text-decoration: underline; text-underline-offset: 4px; }
 .year[open] summary::after { content: "접기"; }
 .year summary span { font-size: 15px; font-weight: 400; }
-.year .list a { grid-template-columns: 1fr auto; }
 
 article { border: var(--line) solid var(--ink); padding: clamp(20px, 5vw, 52px); }
 article > * { max-width: 660px; margin-left: auto; margin-right: auto; }
@@ -102,6 +108,35 @@ img { -webkit-user-drag: none; -webkit-touch-callout: none; }
 @media (max-width: 1130px) { footer { padding-right: 80px; } }
 @media print { .jump { display: none; } }
 
+/* 대표 사진: 사진에서 중요한 곳만 크게 */
+.thumb { display: block; overflow: hidden; background: var(--ink); aspect-ratio: 16 / 9; }
+.thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* 첫 화면 맨 위: 큰 만화 칸 */
+.best { margin-bottom: 36px; }
+.best h2 { font-size: 22px; font-weight: 900; margin: 20px 0 12px; }
+.best div { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--gap); }
+.best a { position: relative; display: flex; flex-direction: column; border: var(--line) solid var(--ink); text-decoration: none; background: var(--paper); }
+.best a:first-child { grid-row: span 2; }
+.best .thumb { flex: 1; min-height: 120px; aspect-ratio: auto; position: relative; }
+.best .thumb img { position: absolute; inset: 0; transition: filter .15s; }
+.best a:hover .thumb img { filter: brightness(1.3); }
+.best p { margin: 0; padding: 10px 12px; border-top: var(--line) solid var(--ink); font-size: 16px; font-weight: 800; line-height: 1.45; }
+.best a:first-child p { font-size: clamp(22px, 3vw, 30px); font-weight: 900; line-height: 1.35; padding: 14px 18px; }
+.best small { display: block; font-size: 14px; font-weight: 400; color: var(--soft); }
+
+/* 글 제목 아래 말풍선 */
+.hook { position: relative; width: fit-content; margin-top: 22px; margin-bottom: 0; margin-left: max(0px, calc(50% - 330px)); padding: 14px 20px; border: 3px solid var(--ink); border-radius: 22px; font-size: 20px; font-weight: 800; line-height: 1.5; }
+.hook::before, .hook::after { content: ""; position: absolute; left: 34px; top: 100%; border: solid transparent; border-width: 18px 20px 0 0; border-top-color: var(--ink); }
+.hook::after { left: 38px; margin-top: -1px; border-width: 12px 13px 0 0; border-top-color: var(--paper); }
+.hook + .text { margin-top: 44px; }
+
+/* 글 끝: 이어지는 이야기 */
+.more { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: 48px; }
+.more a { border: 3px solid var(--ink); text-decoration: none; }
+.more a:hover p { text-decoration: underline; text-underline-offset: 4px; }
+.more b { display: block; padding: 6px 12px; background: var(--ink); color: var(--paper); font-size: 15px; }
+.more p { margin: 0; padding: 10px 12px; font-size: 16px; font-weight: 700; line-height: 1.5; }
 @media (max-width: 620px) {
   :root { --gap: 8px; --line: 3px; }
   header, main { padding-left: 14px; padding-right: 14px; }
@@ -109,11 +144,17 @@ img { -webkit-user-drag: none; -webkit-touch-callout: none; }
   .me { height: 188px; align-self: center; }
   .reading .cover { flex-direction: row; justify-content: center; }
   .words { max-width: 270px; }
-  nav { grid-template-columns: 1fr 1fr; padding: 0 9px; }
-  nav button { height: 138px; }
+  .kinds { grid-template-columns: 1fr 1fr; padding: 0 9px; }
+  .kinds button { height: 138px; }
   .panel svg { height: 82px; top: 8px; }
-  .list a { grid-template-columns: 1fr auto; padding: 14px 4px; }
-  .list h3 { grid-column: 1 / -1; grid-row: 1; font-size: 18px; }
+  .list a { grid-template-columns: 112px 1fr; gap: 4px 12px; padding: 12px 0; }
+  .list h3 { font-size: 17px; }
+  .list p { font-size: 14px; }
+  .best div { grid-template-columns: 1fr 1fr; }
+  .best a:first-child { grid-column: 1 / -1; }
+  .best a:first-child .thumb { min-height: 210px; }
+  .best p { padding: 8px 10px; font-size: 15px; }
+  .hook { font-size: 18px; padding: 12px 16px; }
   .year summary { padding-left: 4px; padding-right: 4px; }
   .jump { right: 2px; }
   .jump button { width: 44px; height: 44px; }
@@ -173,6 +214,163 @@ const BLOG = {
 };
 
 const POSTS = [
+  {
+    id: "lineagem-2025-08",
+    title: "리니지M 2025년 8월, 세 번째 만난 다크 하딘과 89레벨",
+    date: "2025-08",
+    category: "게임",
+    sub: "리니지M",
+    photo: "",
+    body: `## 쓴 돈
+
+54만 원 (약 19,600다이아)
+
+1다이아 27.5원으로 계산했습니다.
+
+## 획득한 것
+
+전설 변신: 다크 하딘
+영웅 변신: 천상의 기사 11장, 단테스 2장, 경비병(활)레드, 경비병(창)레드, 카스파, 발터자르, 유니크 레인저, 베레스, 케레니스, 질리언, 판, 눈의 리자드맨
+영웅 인형: 발록, 아이리스
+영웅 성물: 타로스의 창, 이자벨의 등불
+영웅 스킬: 프라이드
+도전: 전설 변신 7번 실패 뒤 1번 성공, 전설 성물 각성 1번 실패
+그 밖에: 89레벨 달성
+
+8월 24일 일요일 오후, 영웅 변신 네 장으로 전설 변신에 도전했습니다. 이달에만 일곱 번을 실패한 뒤였습니다.
+
+사진: lineagem-2025-08-2.jpg | 8월 24일, 전설 변신 도전 직전
+
+보라색이었습니다! 전설 변신 다크 하딘이 나왔습니다.
+
+사진: lineagem-2025-08-1.jpg | 8월 24일, 전설 변신 다크 하딘
+
+사실 다크 하딘은 처음이 아닙니다. 2023년 4월과 7월에도 나왔는데, 두 번 다 다시 뽑기로 떠나보냈습니다. 세 번째 만난 이번에는 확정했습니다. 컬렉션이 진짜 좋은 변신이라 정말 좋았습니다.
+
+한 장으로 컬렉션 여덟 개가 한꺼번에 완성됐고, 전설 변신은 39종 중 18종이 됐습니다.
+
+사진: lineagem-2025-08-3.jpg | 8월 24일, 여덟 개 중 첫 번째로 완성된 컬렉션
+
+사진: lineagem-2025-08-4.jpg | 8월 24일, 변신 목록에 들어온 다크 하딘
+
+## 2년 2개월 만의 레벨 업
+
+8월 13일 새벽 2시 33분, 오만의 탑 4층에서 89레벨이 됐습니다. 88레벨을 처음 달성한 게 2023년 6월 1일이니 2년 2개월 만입니다.
+
+신화 변신도 얻었으니 이제 레벨 업에 신경 써야겠다는 생각이 들었습니다. 90레벨을 달성하면 드래곤 슬레이어 변신 카드를 선물로 주거든요.
+
+사진: lineagem-2025-08-5.jpg | 8월 13일, 89레벨 달성
+
+몇 분 뒤에는 인형 합성 실패 보상으로 영웅 인형 아이리스도 나왔습니다.
+
+사진: lineagem-2025-08-6.jpg | 8월 13일, 실패 보상으로 나온 아이리스
+
+## 8월의 뽑기
+
+8월 1일에는 자정을 넘기자마자 뽑기를 시작했습니다. 단테스, 경비병(활)레드, 카스파가 차례로 나왔습니다.
+
+사진: lineagem-2025-08-7.jpg | 8월 1일, 보너스로 나온 단테스
+
+사진: lineagem-2025-08-8.jpg | 8월 1일, 합성에서 나온 경비병(활)레드
+
+사진: lineagem-2025-08-9.jpg | 8월 1일, 보너스로 나온 카스파
+
+천상의 기사는 세 장이 나란히 들어왔습니다. 이달에 얻은 천상의 기사만 모두 11장입니다.
+
+사진: lineagem-2025-08-10.jpg | 8월 1일, 카드 교체 화면에 모인 천상의 기사 세 장
+
+사진: lineagem-2025-08-11.jpg | 8월 1일, 뽑기에서 나온 발터자르
+
+사진: lineagem-2025-08-12.jpg | 8월 1일, 경비병(창)레드와 영웅 인형 발록
+
+저녁에는 없던 영웅 변신 유니크 레인저가 나왔습니다. 확정하면서 컬렉션 네 개를 완성했습니다.
+
+사진: lineagem-2025-08-13.jpg | 8월 1일, 뽑기에서 나온 유니크 레인저
+
+사진: lineagem-2025-08-14.jpg | 8월 1일, 새로 등록한 유니크 레인저
+
+8월 5일에는 베레스를 얻고 천상의 기사와 함께 전설 변신 도전에 썼습니다. 결과는 실패였습니다.
+
+사진: lineagem-2025-08-15.jpg | 8월 5일, 뽑기에서 나온 베레스
+
+사진: lineagem-2025-08-16.jpg | 8월 5일, 베레스와 천상의 기사로 한 전설 변신 도전
+
+8월 6일에는 케레니스가 나왔고, 하프 엘릭서도 두 번 확장했습니다.
+
+사진: lineagem-2025-08-17.jpg | 8월 6일, 뽑기에서 나온 케레니스
+
+사진: lineagem-2025-08-18.jpg | 8월 6일, 일곱 번째 하프 엘릭서 확장
+
+8월 9일에는 영웅 성물 타로스의 창을 얻었습니다.
+
+사진: lineagem-2025-08-19.jpg | 8월 9일, 타로스의 창
+
+8월 18일에는 라이브 방송 '스탠바이M: 아덴 바캉스'가 있었습니다. 그날 밤 부캐는 영웅 스킬 프라이드를, 본캐는 영웅 성물 이자벨의 등불을 합성으로 얻었습니다.
+
+사진: lineagem-2025-08-22.jpg | 8월 18일, 부캐가 얻은 영웅 스킬 프라이드
+
+사진: lineagem-2025-08-23.jpg | 8월 18일, 합성에서 나온 이자벨의 등불
+
+8월 26일에는 상급 변신 뽑기팩에서 눈의 리자드맨이 나왔습니다.
+
+사진: lineagem-2025-08-26.jpg | 8월 26일, 뽑기에서 나온 눈의 리자드맨
+
+## 여름 이벤트
+
+8월 13일에는 삼계탕, 메밀국수, 장어구이, 콩국수, 망고빙수, 수박 화채를 모두 먹고 '원기회복' 업적을 달성했습니다.
+
+사진: lineagem-2025-08-20.jpg | 8월 13일, 여름 보양식을 모두 먹고 받은 업적
+
+8월 15일 광복절에는 태극기도 받았습니다.
+
+사진: lineagem-2025-08-21.jpg | 8월 15일, 인벤토리에 들어온 태극기
+
+8월 20일에는 일주일 동안 쓸 수 있는 이벤트 변신 샤르나 광전사로 변신해 봤습니다.
+
+사진: lineagem-2025-08-24.jpg | 8월 20일, 이벤트 변신 샤르나 광전사
+
+8월 21일에는 기란 낚시대회에서 4위를 해서 성물 아스테의 별 브로치를 받았습니다.
+
+사진: lineagem-2025-08-25.jpg | 8월 21일, 낚시대회 상품 아스테의 별 브로치
+
+## 중요 업데이트
+
+카드 교체 기능 개선 (8월 20일)
+카드 여러 장을 골라 한 번에 확정할 수 있게 됐습니다.
+
+버프 화면에 지배석 효과 추가 (8월 20일)
+장착한 지배석의 효과를 버프 목록에서 볼 수 있게 됐습니다.
+
+그래픽 품질 설정 추가 (8월 20일)
+게임 속 사물의 그래픽 품질을 낮음, 보통, 높음 중에서 고를 수 있게 됐습니다.
+
+## 이벤트
+
+얼음 궁전의 숨겨진 방 (8월 6일 ~ 8월 13일)
+일일 퀘스트로 비밀 열쇠를 얻는 이벤트입니다.
+
+여름맞이 몸보신 대작전 (8월 13일 ~ 8월 20일)
+특별 퀘스트를 하고 여름 보양식을 모으는 이벤트입니다.
+
+신비한 서커스 유랑단 (8월 20일 ~ 9월 3일)
+특수 던전 '서커스 광장'이 열린 이벤트입니다. 8월 27일부터는 앙코르 공연으로 이어졌습니다.
+
+돌아온 얼음 여왕 (8월 20일 ~ 8월 27일)
+월드 보스 레이드 직전에 이벤트 보스 얼음 여왕이 나타났습니다.
+
+샤르나의 마법 구슬 (8월 20일 ~ 8월 27일)
+이벤트 변신에 쓰는 마법 구슬을 상점에서 살 수 있었습니다.
+
+## 참고한 글
+
+링크: 8월 6일 패치 노트 | https://lineagem.plaync.com/board/update/view?articleId=68925bb813ab061ab55301ab
+
+링크: 8월 13일 패치 노트 | https://lineagem.plaync.com/board/update/view?articleId=689b963864ae4c06581c2e84
+
+링크: 8월 20일 패치 노트 | https://lineagem.plaync.com/board/update/view?articleId=68a4d0b89c618e0ed4493b73
+
+링크: 8월 27일 패치 노트 | https://lineagem.plaync.com/board/update/view?articleId=68ae0b384ccd7e3f325f4ba2`
+  },
   {
     id: "lineagem-2025-07",
     title: "리니지M 2025년 7월, 16번 만에 얻은 꿈의 신화 변신",
@@ -8957,6 +9155,87 @@ TJ의 3주년 감사 선물 (7월 8일~22일)
 앞으로 피규어 사진도 올리고, 게임 얘기나 만화 본 얘기도 생각날 때마다 적어보려고 한다.`,
   },
 ];
+
+// 글마다 붙는 한 줄 소개(hook)와 대표 사진(photo)입니다. at은 사진에서 크게 보여 줄 곳으로, [가로 %, 세로 %, 확대 배수]입니다.
+const COVERS = {
+  "lineagem-2025-08": { photo: "lineagem-2025-08-1.jpg", at: [19,35,2.4], hook: "두 번 떠나보낸 다크 하딘, 세 번째에야 내 것이 됐습니다." },
+  "lineagem-2025-07": { photo: "lineagem-2025-07-29.jpg", at: [68,48,1.9], hook: "노란 번개가 치는 순간, 밖으로 뛰쳐나갔습니다 ㅋㅋㅋ" },
+  "lineagem-2025-06": { photo: "lineagem-2025-06-12.jpg", at: [50,49,2.6], hook: "새벽 1시, 1년 전에 실패한 그 각성에 다시 도전했습니다." },
+  "lineagem-2025-05": { photo: "lineagem-2025-05-7.jpg", at: [21,35,2.4], hook: "린저씨들의 명절날, 없던 성물이 나왔습니다!" },
+  "lineagem-2025-04": { photo: "lineagem-2025-04-8.jpg", at: [50,49,2.4], hook: "다시 뽑고 또 뽑았더니, 꿈의 변신이 한 장 더 나왔습니다." },
+  "lineagem-2025-03": { photo: "lineagem-2025-03-10.jpg", at: [50,50,2.4], hook: "19번 실패. 한 번만 더 실패하면 전설입니다." },
+  "lineagem-2025-02": { photo: "lineagem-2025-02-3.jpg", at: [23,35,2.4], hook: "같은 영웅 성물이 두 장. 그런데 전설은요?" },
+  "lineagem-2025-01": { photo: "lineagem-2025-01-11.jpg", at: [21,35,2.4], hook: "처음으로 얻은 전설 성물! 온몸을 군터로 맞췄습니다 ㅋㅋㅋ" },
+  "lineagem-2024-review": { photo: "lineagem-2024-12-18.jpg", at: [50,50,2.4], hook: "12전 0승 12패. 실패의 해였습니다." },
+  "lineagem-2024-12": { photo: "lineagem-2024-12-18.jpg", at: [50,50,2.4], hook: "전설 변신이 나왔는데 막막했던 이유가 있습니다." },
+  "lineagem-2024-11": { photo: "lineagem-2024-11-4.jpg", at: [23,35,2.4], hook: "\"실패한 게 꿈이 아니었네요...\"" },
+  "lineagem-2024-10": { photo: "lineagem-2024-10-13.jpg", at: [69,50,1.9], hook: "자유게시판에 부탁하는 글까지 올렸습니다. 그만큼 간절했습니다." },
+  "lineagem-2024-09": { photo: "lineagem-2024-09-18.jpg", at: [23,47,1.6], hook: "갖고 싶던 그 모습을 미리 보니 심장이 두근거렸습니다." },
+  "lineagem-2024-08": { photo: "lineagem-2024-08-6.jpg", at: [23,35,2.4], hook: "라디오처럼 꾸민 방송을 보고, 선물 상자를 열었습니다." },
+  "lineagem-2024-07": { photo: "lineagem-2024-07-13.jpg", at: [23,35,2.4], hook: "열 번째 신화 도전, 이번에는 나왔을까요?" },
+  "lineagem-2024-06": { photo: "lineagem-2024-06-22.jpg", at: [50,50,1], hook: "아무 이유 없이, 그냥 직업을 바꿔 봤습니다 ㅋㅋ" },
+  "lineagem-2024-05": { photo: "lineagem-2024-05-15.jpg", at: [57,63,2.4], hook: "리니지M에도 명절이 있습니다. 린저씨들의 명절 ㅋㅋㅋ" },
+  "lineagem-2024-04": { photo: "lineagem-2024-04-12.jpg", at: [21,35,2.4], hook: "똑같은 전설이 또 나왔는데 오히려 좋았습니다." },
+  "lineagem-2024-03": { photo: "lineagem-2024-03-20.jpg", at: [21,35,2.4], hook: "돈 한 푼 안 쓰고, 한 번에 전설 인형이 나왔습니다!" },
+  "lineagem-2024-02": { photo: "lineagem-2024-02-9.jpg", at: [50,50,2.4], hook: "스무 번을 실패하면 벌어지는 일." },
+  "lineagem-2024-01": { photo: "lineagem-2024-01-2.jpg", at: [50,50,1], hook: "돈은 안 썼는데, 던전에서 주운 게 비싸게 팔렸습니다." },
+  "lineagem-2023-review": { photo: "lineagem-2023-02-31.jpg", at: [70,50,1.9], hook: "신화 변신 하나만 보고 달린 1년." },
+  "lineagem-2023-12": { photo: "lineagem-2023-12-59.jpg", at: [50,50,1], hook: "새해 소원을 적었습니다. \"신화 변신\" ㅋㅋ" },
+  "lineagem-2023-11": { photo: "lineagem-2023-11-5.jpg", at: [50,50,1], hook: "하루에 네 번 도전했습니다. 결과는 늘 있던 일이었습니다." },
+  "lineagem-2023-10": { photo: "lineagem-2023-10-34.jpg", at: [50,50,2.4], hook: "웃음만 나왔습니다. 해탈한 것 같은 기분이었습니다." },
+  "lineagem-2023-09": { photo: "lineagem-2023-09-5.jpg", at: [40,45,1.3], hook: "10분 사이에 영웅 등급이 세 장. 그런데 전설은..." },
+  "lineagem-2023-08": { photo: "lineagem-2023-08-10.jpg", at: [47,50,2.4], hook: "드디어 신화 변신에 도전할 준비가 끝났습니다." },
+  "lineagem-2023-07": { photo: "lineagem-2023-07-8.jpg", at: [50,49,2.4], hook: "실패만 하던 전설 변신 각성에 드디어 성공했습니다!" },
+  "lineagem-2023-06": { photo: "lineagem-2023-06-8.jpg", at: [50,50,2.4], hook: "두 번이나 다시 뽑은 전설 변신, 무엇이 나왔을까요?" },
+  "lineagem-2023-05": { photo: "lineagem-2023-05-4.jpg", at: [69,50,1.9], hook: "열세 번 중 딱 한 번 나온 전설이, 하필 이미 있는 변신." },
+  "lineagem-2023-04": { photo: "lineagem-2023-04-17.jpg", at: [50,37,1.8], hook: "더 뽑고 싶었지만 너무 비싸서 멈췄습니다 ㅋㅋ" },
+  "lineagem-2023-03": { photo: "lineagem-2023-03-21.jpg", at: [50,50,2.4], hook: "아마 이때부터 제가 미쳤던 것 같습니다." },
+  "lineagem-2023-02": { photo: "lineagem-2023-02-31.jpg", at: [70,50,1.9], hook: "술 마시다 갑자기 도전했는데, 동생이랑 껴안고 난리 났습니다." },
+  "lineagem-2023-01": { photo: "lineagem-2023-01-15.jpg", at: [21,35,2.4], hook: "드디어 나왔구나!!! 첫 전설 인형입니다." },
+  "lineagem-2022-review": { photo: "lineagem-2022-10-2.jpg", at: [21,35,2.4], hook: "리니지를 하면서 제일 기분 좋았던 해." },
+  "lineagem-2022-12": { photo: "lineagem-2022-12-2.jpg", at: [50,50,1], hook: "아끼던 전설 무기를 팔고, 다시 광전사가 됐습니다." },
+  "lineagem-2022-11": { photo: "lineagem-2022-11-3.jpg", at: [50,38,2.4], hook: "드디어 나온 스킬. 돈 좀 썼던 기억이 있습니다." },
+  "lineagem-2022-10": { photo: "lineagem-2022-10-5.jpg", at: [69,54,1.9], hook: "보라색 번개에 뛰어나가 술집 밖을 다섯 바퀴 돌았습니다 ㅋㅋㅋ" },
+  "lineagem-2022-09": { photo: "lineagem-2022-09-5.jpg", at: [50,45,1.8], hook: "이 비수 하나를 사려고 엄청 고민했습니다." },
+  "lineagem-2022-08": { photo: "lineagem-2022-08-7.jpg", at: [69,52,1.9], hook: "오랜만에 나온 전설. 그런데 진짜 고민은 그다음이었습니다." },
+  "lineagem-2022-07": { photo: "lineagem-2022-07-9.jpg", at: [21,35,2.4], hook: "철의 아툰을 골랐는데 또 군터. 점점 희망을 잃어 갔습니다." },
+  "lineagem-2022-06": { photo: "lineagem-2022-06-5.jpg", at: [20,42,1.9], hook: "다시 뽑았는데 똑같은 두 장. 살짝 어이없었습니다 ㅋㅋㅋ" },
+  "lineagem-2022-05": { photo: "lineagem-2022-05-6.jpg", at: [21,35,2.4], hook: "이걸 보고 나니 철의 아툰이 더 갖고 싶어졌습니다 ㅋㅋ" },
+  "lineagem-2022-04": { photo: "lineagem-2022-04-8.jpg", at: [21,35,2.4], hook: "카드 한 장으로 네 개가 한꺼번에 채워졌습니다 ㅋㅋㅋ" },
+  "lineagem-2022-03": { photo: "lineagem-2022-03-7.jpg", at: [21,35,2.4], hook: "집에서 격리 중이던 그날, 정말 접고 싶었습니다." },
+  "lineagem-2022-02": { photo: "lineagem-2022-02-8.jpg", at: [50,36,2.2], hook: "+5가 뜨는 순간, 너무 기분이 좋았습니다 ㅋㅋㅋ" },
+  "lineagem-2022-01": { photo: "lineagem-2022-01-3.jpg", at: [69,52,1.9], hook: "새해 첫 달, 꿈의 변신은 아직 보이지 않습니다." },
+  "lineagem-2021-review": { photo: "lineagem-2021-01-3.jpg", at: [50,50,2.4], hook: "미치는 줄 알았던 밤도, 명예 코인 200만 개를 쓴 날도 있던 해." },
+  "lineagem-2021-12": { photo: "lineagem-2021-12-8.jpg", at: [21,35,2.4], hook: "네 장을 넣었더니 한 장이 나왔습니다 ㅠ" },
+  "lineagem-2021-11": { photo: "lineagem-2021-11-3.jpg", at: [57,63,2.4], hook: "아침에 한 번, 밤에 또 한 번 나왔습니다." },
+  "lineagem-2021-10": { photo: "lineagem-2021-10-3.jpg", at: [50,50,1], hook: "명예 코인 200만 개를 한 번에 썼습니다." },
+  "lineagem-2021-09": { photo: "lineagem-2021-09-5.jpg", at: [20,45,1.9], hook: "너무너무 화가 나고, 이 현실이 믿기지 않았습니다 ㅋㅋㅋㅋ" },
+  "lineagem-2021-08": { photo: "lineagem-2021-08-5.jpg", at: [50,50,2.4], hook: "전설을 기대하고 뜯은 뽑기권, 과연?" },
+  "lineagem-2021-07": { photo: "lineagem-2021-07-5.jpg", at: [65,55,1.6], hook: "구하기 어려운 변신이 뽑기팩에서 한 번에 나왔습니다!" },
+  "lineagem-2021-06": { photo: "lineagem-2021-06-4.jpg", at: [66,45,1.5], hook: "흥미가 떨어졌던 달. 이유는 딱 두 장이었습니다." },
+  "lineagem-2021-05": { photo: "lineagem-2021-05-4.jpg", at: [50,36,2.2], hook: "상자 60개를 사서, 드디어 +5가 떴습니다 ㅋㅋ" },
+  "lineagem-2021-04": { photo: "lineagem-2021-04-3.jpg", at: [69,55,1.9], hook: "컬렉션을 위해 카드를 한 번 더 바꿨습니다." },
+  "lineagem-2021-03": { photo: "lineagem-2021-03-2.jpg", at: [50,50,2.4], hook: "스무 번을 실패한 부캐가 받은 선물." },
+  "lineagem-2021-02": { photo: "lineagem-2021-02-1.jpg", at: [50,46,2.4], hook: "설 연휴에 도전한 각성, 아마 한 번에 됐습니다." },
+  "lineagem-2021-01": { photo: "lineagem-2021-01-3.jpg", at: [50,50,2.4], hook: "새해가 되자마자 다시 뽑았는데, 실망했습니다." },
+  "lineagem-2020-review": { photo: "lineagem-2020-11-1.jpg", at: [50,46,2.4], hook: "처음으로 전설을 만난 해." },
+  "lineagem-2020-12": { photo: "lineagem-2020-12-4.jpg", at: [11,44,2.4], hook: "크리스마스까지 아껴 둔 쿠폰, 산타가 정말 왔습니다." },
+  "lineagem-2020-11": { photo: "lineagem-2020-11-1.jpg", at: [50,46,2.4], hook: "여덟 번인가 아홉 번 실패하고 나서야 성공했습니다." },
+  "lineagem-2020-10": { photo: "lineagem-2020-10-5.jpg", at: [50,50,1], hook: "시련의 탑 20층에서 만난 것은?" },
+  "lineagem-2020-09": { photo: "lineagem-2020-09-6.jpg", at: [50,50,2.4], hook: "추석 연휴에 다시 뽑았더니, 아는 얼굴이 또 나왔습니다." },
+  "lineagem-2020-08": { photo: "lineagem-2020-08-3.jpg", at: [87,47,2.4], hook: "너무 갖고 싶던 변신. 나온 걸 보고도 믿기지 않았습니다." },
+  "lineagem-2020-07": { photo: "lineagem-2020-07-6.jpg", at: [50,50,1], hook: "기사에서 광전사로, 부캐가 다시 태어났습니다." },
+  "lineagem-2020-06": { photo: "lineagem-2020-06-5.jpg", at: [50,50,1], hook: "기란 마을에 거대한 도끼가 섰습니다." },
+  "lineagem-2020-05": { photo: "lineagem-2020-05-3.jpg", at: [50,50,2.4], hook: "블루디카를 다시 뽑았더니 가시공주가 나왔습니다." },
+  "lineagem-2020-04": { photo: "lineagem-2020-04-3.jpg", at: [50,50,1], hook: "벚꽃 정원에서 984마리째." },
+  "lineagem-2020-03": { photo: "lineagem-2020-03-5.jpg", at: [50,36,2.2], hook: "영웅 변신에 영웅 인형, +5 티셔츠까지 한 달에 나왔습니다." },
+  "lineagem-2020-02": { photo: "lineagem-2020-02-4.jpg", at: [50,27,1.8], hook: "+5 귀걸이가 연달아 나왔습니다." },
+  "lineagem-2020-01": { photo: "lineagem-2020-01-1.jpg", at: [11,44,2.4], hook: "새해 첫 달부터 영웅 인형이 나왔습니다." },
+  "lineagem-2019-12": { photo: "lineagem-2019-12-2.jpg", at: [71,63,2.4], hook: "사람의 욕심은 끝이 없고... 결국 풀 매수했습니다 ㅋㅋ" },
+};
+
+// 첫 화면 맨 위에 크게 보여 줄 글입니다. 첫 번째 글이 가장 크게 나옵니다.
+const BEST = ["lineagem-2025-07", "lineagem-2022-10", "lineagem-2023-02", "lineagem-2020-12", "lineagem-2022-03"];
 </script>
 <script>
 const art = (box, d) => `<svg viewBox="${box}" aria-hidden="true" fill="#fff" stroke="#0b0b0b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${d}</svg>`;
@@ -9001,6 +9280,19 @@ function withMoney(node, s) {
   return node;
 }
 
+// 대표 사진과 한 줄 소개
+const hook = p => hideMoney(COVERS[p.id]?.hook || p.title);
+function thumb(p) {
+  const c = COVERS[p.id];
+  if (!c) return [];
+  const [x, y, z] = c.at, edge = 50 * (z - 1);
+  const move = v => Math.max(-edge, Math.min(edge, (50 - v) * z)).toFixed(1);
+  const img = el("img", { alt: "", loading: "lazy", src: c.photo });
+  img.style.objectPosition = `${x}% ${y}%`;
+  img.style.transform = `translate(${move(x)}%, ${move(y)}%) scale(${z})`;
+  return [el("span", { className: "thumb" }, img)];
+}
+
 function drawLines() {
   let d = "";
   for (let i = 0; i < 130; i++) {
@@ -9015,17 +9307,15 @@ function drawLines() {
 
 function showList() {
   document.title = BLOG.title;
-  const nav = el("nav");
+  const nav = el("nav", { className: "kinds" });
   nav.setAttribute("aria-label", "글 종류");
   const heading = el("h2");
   const all = el("button", { type: "button", textContent: "전체 보기", onclick: () => pick("") });
   const subs = el("div", { className: "subs" });
   subs.setAttribute("role", "group");
   const list = el("div");
-  const row = (p, tag) => el("li", {}, el("a", { href: `#${p.id}` },
-    ...(tag ? [el("span", { textContent: p.sub || p.category })] : []),
-    el("h3", { textContent: hideMoney(p.title) }),
-    el("span", { textContent: dateText(p.date) })));
+  const row = p => el("li", {}, el("a", { href: `#${p.id}` }, ...thumb(p),
+    el("div", {}, el("h3", { textContent: hook(p) }), el("p", { textContent: COVERS[p.id] ? hideMoney(p.title) : dateText(p.date) }))));
   const pick = name => {
     current = name;
     for (const b of nav.children) b.setAttribute("aria-pressed", b.dataset.kind === current);
@@ -9046,7 +9336,7 @@ function showList() {
     heading.textContent = `${sub || current || "전체"} 글 ${shown.length}개`;
     all.hidden = !current;
     if (!shown.length) return list.replaceChildren(el("p", { className: "empty", textContent: "아직 올린 글이 없어요." }));
-    if (!sub) return list.replaceChildren(el("ul", { className: "list" }, ...shown.map(p => row(p, true))));
+    if (!sub) return list.replaceChildren(el("ul", { className: "list" }, ...shown.map(p => row(p))));
     const years = [...new Set(shown.map(p => p.date.slice(0, 4)))];
     const open = openYears[sub] ||= new Set([years[0]]);
     list.replaceChildren(...years.map(y => {
@@ -9063,7 +9353,10 @@ function showList() {
     nav.append(b);
   }
   pick(current);
-  main.replaceChildren(nav, subs, el("div", { className: "bar" }, heading, all), list);
+  const best = el("section", { className: "best" }, el("h2", { textContent: "이 이야기부터 보세요" }),
+    el("div", {}, ...BEST.map(id => posts.find(p => p.id === id)).filter(Boolean).map(p =>
+      el("a", { href: `#${p.id}` }, ...thumb(p), el("p", {}, hook(p), el("small", { textContent: [p.sub, dateText(p.date)].filter(Boolean).join(", ") }))))));
+  main.replaceChildren(best, nav, subs, el("div", { className: "bar" }, heading, all), list);
 }
 
 function showPost(p) {
@@ -9078,7 +9371,15 @@ function showPost(p) {
   main.replaceChildren(el("article", {},
     el("div", {}, el("a", { href: "#", textContent: "글 목록으로" })),
     withMoney(el("h1"), p.title),
-    el("p", { className: "meta", textContent: [p.category, p.sub, dateText(p.date)].filter(Boolean).join(", ") }), text));
+    el("p", { className: "meta", textContent: [p.category, p.sub, dateText(p.date)].filter(Boolean).join(", ") }),
+    ...(COVERS[p.id] ? [el("p", { className: "hook", textContent: hook(p) })] : []), text, more(p)));
+}
+
+// 글 끝에서 이전 이야기와 다음 이야기로 이어집니다.
+function more(p) {
+  const same = posts.filter(q => q.category === p.category && q.sub === p.sub), i = same.indexOf(p);
+  const card = (q, label) => q ? [el("a", { href: `#${q.id}` }, el("b", { textContent: label }), ...thumb(q), el("p", { textContent: hook(q) }))] : [];
+  return el("nav", { className: "more", ariaLabel: "이어지는 이야기" }, ...card(same[i + 1], "이전 이야기"), ...card(same[i - 1], "다음 이야기"));
 }
 
 function route() {
