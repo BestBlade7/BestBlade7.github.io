@@ -92,6 +92,7 @@ img { -webkit-user-drag: none; -webkit-touch-callout: none; }
 
 .text figure { margin: 0 0 28px; }
 .text figure img { margin: 0; width: 100%; }
+.text .song iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: var(--line) solid var(--ink); }
 .text figcaption { font-size: 15px; color: var(--soft); margin-top: 8px; }
 
 /* 가려 둔 금액: 누르면 보입니다 */
@@ -10582,6 +10583,13 @@ function showList() {
   main.replaceChildren(nav, subs, el("div", { className: "bar" }, heading, all), list);
 }
 
+// 유튜브 링크는 글을 읽으면서 들을 수 있게 재생 화면으로 보여줍니다.
+function songPlayer(id, link) {
+  return el("figure", { className: "song" },
+    el("iframe", { src: `https://www.youtube-nocookie.com/embed/${id}?playsinline=1&rel=0`, title: link[1], loading: "lazy", allow: "autoplay; encrypted-media; picture-in-picture", referrerPolicy: "strict-origin-when-cross-origin", allowFullscreen: true }),
+    el("figcaption", {}, el("a", { href: link[2], target: "_blank", rel: "noopener", textContent: link[1] })));
+}
+
 function showPost(p) {
   document.title = `${hideMoney(p.title)} - ${BLOG.title}`;
   const text = el("div", { className: "text" });
@@ -10589,7 +10597,8 @@ function showPost(p) {
   for (const part of p.body.trim().split(/\n\s*\n/)) {
     const photo = part.trim().match(/^사진:\s*(.+?)(?:\s*\|\s*(.+))?$/);
     const link = part.trim().match(/^링크:\s*(.+?)\s*\|\s*(https:\/\/\S+)$/);
-    text.append(link ? el("p", { className: "source" }, el("a", { href: link[2], target: "_blank", rel: "noopener", textContent: link[1] })) : photo ? el("figure", {}, el("img", { src: photo[1], alt: hideMoney(photo[2] || "") }), ...(photo[2] ? [withMoney(el("figcaption"), photo[2])] : [])) : part.trim().startsWith("## ") ? withMoney(el("h2"), part.trim().slice(3)) : withMoney(el("p"), part.trim()));
+    const song = link && link[2].match(/^https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})$/);
+    text.append(song ? songPlayer(song[1], link) : link ? el("p", { className: "source" }, el("a", { href: link[2], target: "_blank", rel: "noopener", textContent: link[1] })) : photo ? el("figure", {}, el("img", { src: photo[1], alt: hideMoney(photo[2] || "") }), ...(photo[2] ? [withMoney(el("figcaption"), photo[2])] : [])) : part.trim().startsWith("## ") ? withMoney(el("h2"), part.trim().slice(3)) : withMoney(el("p"), part.trim()));
   }
   main.replaceChildren(el("article", {},
     el("div", {}, el("a", { href: "#", textContent: "글 목록으로" })),
